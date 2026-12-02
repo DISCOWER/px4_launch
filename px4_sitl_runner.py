@@ -1,4 +1,4 @@
-"""Shared launcher for PX4 SITL multi-vehicle scenarios."""
+"""Shared runner for PX4 SITL multi-vehicle scenarios."""
 
 import argparse
 import json
@@ -108,7 +108,7 @@ def launch(vehicles,
     for v in vehicles:
         if v.model not in MODEL_BUILD:
             sys.exit(f"No build target known for model {v.model!r}. "
-                     f"Add it to MODEL_BUILD in px4_sitl_launcher.py.")
+                     f"Add it to MODEL_BUILD in px4_sitl_runner.py.")
     needed_builds = {MODEL_BUILD[v.model] for v in vehicles}
     for build in needed_builds:
         px4_bin = px4_dir / "build" / build / "bin" / "px4"
@@ -145,7 +145,7 @@ def _build_env(vehicle: Vehicle, world: str, standalone: bool) -> dict:
         raise SystemExit(
             f"Unknown model {vehicle.model!r}. "
             f"Known: {list(MODEL_AUTOSTART)}. "
-            f"Add it to MODEL_AUTOSTART in px4_sitl_launcher.py."
+            f"Add it to MODEL_AUTOSTART in px4_sitl_runner.py."
         )
     env = {
         "PX4_SYS_AUTOSTART": str(MODEL_AUTOSTART[vehicle.model]),
